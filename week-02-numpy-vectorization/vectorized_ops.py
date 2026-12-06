@@ -20,7 +20,7 @@ import numpy as np
 # ==============================================================================
 # RECRUIT IDENTIFIER (Set your actual university USN before running tests)
 # ==============================================================================
-STUDENT_USN = "01FEXXXXXXXX"  # e.g., "01FE25BCS122" or "01FE26BCI049"
+STUDENT_USN = "01FE25BCS399"  # e.g., "01FE25BCS122" or "01FE26BCI049"
 
 
 def get_student_seed(usn: str) -> int:
@@ -51,23 +51,17 @@ def euclidean_distance_vectorized(a: np.ndarray, b: np.ndarray) -> float:
     Returns:
         float: Euclidean distance between vectors a and b
     """
+    return float(np.linalg.norm(a - b))
     # TODO: Implement using np.linalg.norm or vector subtraction and np.sum
-    raise NotImplementedError("Task 1: Implement euclidean_distance_vectorized")
+    ("Task 1: Implement euclidean_distance_vectorized")
 
 
 def pairwise_distance_matrix(X: np.ndarray) -> np.ndarray:
     """
     Computes all pairwise Euclidean distances between N points in D dimensions.
-    
-    Args:
-        X (np.ndarray): Shape (N, D) coordinate matrix
-        
-    Returns:
-        np.ndarray: Pairwise distance matrix of shape (N, N).
-                    Must NOT use any Python for-loops! Use broadcasting mechanics.
     """
-    # TODO: Implement via broadcasting: (X[:, np.newaxis, :] - X[np.newaxis, :, :])
-    raise NotImplementedError("Task 2: Implement pairwise_distance_matrix without loops")
+    diff = X[:, np.newaxis, :] - X[np.newaxis, :, :]
+    return np.sqrt(np.sum(diff ** 2, axis=2))
 
 
 def fit_ols(X: np.ndarray, y: np.ndarray) -> np.ndarray:
@@ -81,5 +75,6 @@ def fit_ols(X: np.ndarray, y: np.ndarray) -> np.ndarray:
     Returns:
         np.ndarray: Parameter weights theta of shape (D,)
     """
+    return np.linalg.pinv(X) @ y
     # TODO: Implement closed-form OLS using np.linalg.pinv and matrix multiplication (@)
-    raise NotImplementedError("Task 3: Implement fit_ols closed-form weights")
+    ("Task 3: Implement fit_ols closed-form weights")
